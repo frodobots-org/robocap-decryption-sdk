@@ -5,8 +5,8 @@ require_relative 'lib/robocap/sdk/version'
 Gem::Specification.new do |s|
   s.name        = 'robocap-decryption-sdk'
   s.version     = RobocapCenc::SDK::VERSION
-  s.summary     = 'Offline import of RSA keys and decrypt of CENC-encrypted MP4 files.'
-  s.description = 'Ruby port of the Robocap CENC decryption SDK. Reads the same on-disk vault and MP4 format as the Python SDK.'
+  s.summary     = 'Offline import of RSA keys and decrypt of CENC-encrypted MP4 files and encrypted MCAP recordings.'
+  s.description = 'Ruby port of the Robocap CENC decryption SDK. Reads the same on-disk vault, MP4 and MCAP formats as the Python SDK.'
   s.authors     = ['Frodobots']
   s.license     = 'Nonstandard'
   s.homepage    = 'https://github.com/frodobots-org/robocap-decryption-sdk'

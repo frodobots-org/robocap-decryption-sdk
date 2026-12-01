@@ -1,6 +1,7 @@
 # Robocap Decryption SDK — Ruby
 
-Offline import of RSA keys and decryption of CENC-encrypted MP4 files.
+Offline import of RSA keys, decryption of CENC-encrypted MP4 files, and
+decryption plus verification of encrypted MCAP recordings.
 
 This is the Ruby implementation. The shared format spec and test fixtures
 live one directory up at the monorepo root — see [`../README.md`](../README.md).
@@ -9,7 +10,7 @@ live one directory up at the monorepo root — see [`../README.md`](../README.md
 
 - Ruby 3.2+
 - OpenSSL 3.x (system or brewed) — required for RSA-OAEP-SHA256
-- `ffmpeg` and `ffprobe` on `PATH` (for `decrypt-cenc`)
+- `ffmpeg` and `ffprobe` on `PATH` (for `decrypt-cenc`; not needed for MCAP)
 
 ## Install (from git checkout)
 
@@ -30,7 +31,15 @@ bundle exec rake test
 bundle exec exe/robocap-decryption-sdk import-rsa  --help
 bundle exec exe/robocap-decryption-sdk delete-rsa  --help
 bundle exec exe/robocap-decryption-sdk decrypt-cenc --help
+bundle exec exe/robocap-decryption-sdk decrypt-mcap --help
+bundle exec exe/robocap-decryption-sdk mcap-info    --help
 ```
+
+`decrypt-mcap` and `mcap-info` take the same options and print the same JSON
+as the Python CLI; see the
+[Python README](../python/README.md#encrypted-mcap-recordings) for how to read
+the verification result, and [`../spec/mcap-encryption.md`](../spec/mcap-encryption.md)
+for the contract.
 
 ## Ruby API
 
@@ -38,9 +47,31 @@ bundle exec exe/robocap-decryption-sdk decrypt-cenc --help
 require 'robocap/sdk'
 
 RobocapCenc::SDK.decrypt_cenc_mp4(...)
+
+info = RobocapCenc::SDK.mcap_info('recording.mcap') # no key needed
+result = RobocapCenc::SDK.decrypt_mcap(
+  mcap_path: 'recording.mcap',
+  user_private_pem: File.binread('user_private.pem'),
+  output_dir: 'out',
+  sdk_root: File.expand_path('~/robocap-vault'),
+)
+result.verification      # => "authenticated" / "repaired" / "tail_unauthenticated"
+result.complete?         # false only with skip_bad: true when chunks were left out
+result.verification_text
 ```
 
 ## Changelog
+
+### 2.2.0
+
+Adds decryption and verification of encrypted MCAP recordings, at parity with
+the Python SDK. See [`../spec/mcap-encryption.md`](../spec/mcap-encryption.md).
+
+- `RobocapCenc::SDK.decrypt_mcap`, `.mcap_info`, `.load_mcap_key_record`, `.mcap_encrypted?`.
+- `DecryptMcapResult` with `verification` (`McapVerification::*`), `complete?`, `verification_text`.
+- CLI `decrypt-mcap` (`--session-device-id`, `--skip-bad`, `--allow-unauthenticated-tail`) and `mcap-info`.
+- New error codes `ERR_MCAP_*` (8001–8012).
+- Nothing but Data End may follow `robocap.auth`; anything else fails `ERR_MCAP_TAIL_AUTH`.
 
 ### 2.1.0
 

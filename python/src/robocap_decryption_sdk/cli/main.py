@@ -7,9 +7,11 @@ from pathlib import Path
 
 import click
 
-from robocap_decryption_sdk.errors import RobocapError
+from robocap_decryption_sdk.errors import ErrorCode, RobocapError
+from robocap_decryption_sdk.io.mcap_enc import mcap_info
 from robocap_decryption_sdk.models.key_meta import RsaKeyMeta
 from robocap_decryption_sdk.services.decrypt_cenc import decrypt_cenc_mp4
+from robocap_decryption_sdk.services.decrypt_mcap import decrypt_mcap
 from robocap_decryption_sdk.services.rsa_delete import delete_rsa_key_version
 from robocap_decryption_sdk.services.rsa_import import import_rsa_key_version
 
@@ -27,7 +29,7 @@ def _handle_error(exc: Exception) -> None:
 
 @click.group()
 def cli() -> None:
-    """Robocap CENC MP4 decryption SDK."""
+    """Robocap CENC MP4 and encrypted MCAP decryption SDK."""
 
 
 @cli.command("import-rsa")
@@ -144,6 +146,84 @@ def cmd_decrypt_cenc(
                 "kid_hex": result.kid_hex,
             }
         )
+    except Exception as exc:
+        _handle_error(exc)
+
+
+@cli.command("decrypt-mcap")
+@click.option("--mcap-path", type=click.Path(exists=True, path_type=Path), required=True)
+@click.option("--private-key", type=click.Path(exists=True, path_type=Path), required=True)
+@click.option("--output-dir", type=click.Path(path_type=Path), required=True)
+@click.option("--sdk-root", type=click.Path(path_type=Path), default=None)
+@click.option("--session-device-id", default=None, help="Refuse files of another robocap_id")
+@click.option("--skip-bad", is_flag=True, help="Leave out damaged chunks instead of stopping")
+@click.option(
+    "--allow-unauthenticated-tail",
+    is_flag=True,
+    help="Decrypt a file without robocap.auth that is not marked as repaired",
+)
+def cmd_decrypt_mcap(
+    mcap_path: Path,
+    private_key: Path,
+    output_dir: Path,
+    sdk_root: Path | None,
+    session_device_id: str | None,
+    skip_bad: bool,
+    allow_unauthenticated_tail: bool,
+) -> None:
+    """Decrypt and authenticate an encrypted MCAP (RSA-OAEP CEK unwrap + AES-128-GCM)."""
+    try:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        result = decrypt_mcap(
+            mcap_path,
+            private_key.read_bytes(),
+            output_dir,
+            sdk_root=sdk_root,
+            session_device_id=session_device_id,
+            skip_bad=skip_bad,
+            allow_unauthenticated_tail=allow_unauthenticated_tail,
+        )
+        _emit_json(
+            {
+                "status": "ok",
+                "output_path": str(result.output_path),
+                "customer_id": result.customer_id,
+                "rsa_key_version": result.rsa_key_version,
+                "key_version": result.key_version,
+                "scheme": result.scheme,
+                "chunks": result.chunks,
+                "skipped_chunks": result.skipped_chunks,
+                "messages": result.messages,
+                "complete": result.complete,
+                "verification": result.verification.value,
+                "verification_text": result.verification_text(),
+            }
+        )
+    except Exception as exc:
+        _handle_error(exc)
+
+
+@cli.command("mcap-info")
+@click.option("--mcap-path", type=click.Path(exists=True, path_type=Path), required=True)
+@click.option("--metadata-out", type=click.Path(path_type=Path), default=None,
+              help="Save the file's metadata.json here")
+@click.option("--show-wrapped-cek", is_flag=True, help="Also print cek_wrapped_b64")
+def cmd_mcap_info(
+    mcap_path: Path,
+    metadata_out: Path | None,
+    show_wrapped_cek: bool,
+) -> None:
+    """Show what an MCAP keeps in the clear. Needs no key and authenticates nothing."""
+    try:
+        info = mcap_info(mcap_path)
+        if metadata_out is not None:
+            if info.metadata_json is None:
+                raise RobocapError(ErrorCode.ERR_MCAP_FORMAT, "no metadata.json attachment to save")
+            metadata_out.write_bytes(info.metadata_json)
+        data = {"status": "ok", **info.to_dict(show_wrapped_cek=show_wrapped_cek)}
+        if metadata_out is not None:
+            data["metadata_out"] = str(metadata_out)
+        _emit_json(data)
     except Exception as exc:
         _handle_error(exc)
 

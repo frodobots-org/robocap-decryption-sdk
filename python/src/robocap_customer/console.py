@@ -53,3 +53,13 @@ def print_failures(items: list[tuple[str, str]]) -> None:
     print("Failed files:")
     for name, message in items:
         print(f"  - {name}: {message}")
+
+
+def print_verification(items: list[tuple[str, str]]) -> None:
+    """What the verification of each decrypted MCAP recording covered."""
+    if not items:
+        return
+    print("")
+    print("MCAP verification:")
+    for name, message in items:
+        print(_sanitize(f"  - {name}: {message}"))

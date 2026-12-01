@@ -37,6 +37,8 @@ coverage.xml
 
 # Local agent / tooling state
 .claude/
+# Project notes for Claude Code: internal paths and links, never committed
+/CLAUDE.md
 .codegraph/
 .cursor/
 

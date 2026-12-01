@@ -16,7 +16,8 @@ class TestPublicApi < Minitest::Test
   end
 
   def test_module_responds_to_documented_methods
-    %i[import_rsa_key_version delete_rsa_key_version delete_rsa_key_dir decrypt_cenc_mp4 verify_customer_private_key].each do |sym|
+    %i[import_rsa_key_version delete_rsa_key_version delete_rsa_key_dir decrypt_cenc_mp4 verify_customer_private_key
+       decrypt_mcap mcap_info load_mcap_key_record mcap_encrypted?].each do |sym|
       assert_respond_to RobocapCenc::SDK, sym, "RobocapCenc::SDK should expose .#{sym}"
     end
   end
@@ -29,6 +30,8 @@ class TestPublicApi < Minitest::Test
     assert defined?(RobocapCenc::SDK::DeleteRsaResult)
     assert defined?(RobocapCenc::SDK::DecryptCencResult)
     assert defined?(RobocapCenc::SDK::VerifiedKeyVersion)
+    assert defined?(RobocapCenc::SDK::DecryptMcapResult)
+    assert defined?(RobocapCenc::SDK::McapVerification)
   end
 
   def test_import_rsa_key_version_returns_result

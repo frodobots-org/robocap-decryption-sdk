@@ -36,6 +36,18 @@ class TestErrors < Minitest::Test
     ERR_CENC_CUSTOMER_ID_INVALID:  7010,
     ERR_CENC_CEKA_TRIAL_FAILED:    7011,
     ERR_DEVICE_BINDING_MISMATCH:   7012,
+    ERR_MCAP_FORMAT:               8001,
+    ERR_MCAP_NOT_ENCRYPTED:        8002,
+    ERR_MCAP_SCHEME_UNSUPPORTED:   8003,
+    ERR_MCAP_KEY_RECORD_INVALID:   8004,
+    ERR_MCAP_UNCLOSED:             8005,
+    ERR_MCAP_CHUNK_DAMAGED:        8006,
+    ERR_MCAP_CHUNK_SEQUENCE:       8007,
+    ERR_MCAP_CHUNK_AUTH:           8008,
+    ERR_MCAP_INDEX_MISMATCH:       8009,
+    ERR_MCAP_TAIL_AUTH:            8010,
+    ERR_MCAP_TAIL_MISSING:         8011,
+    ERR_MCAP_NO_CHUNK_DECRYPTED:   8012,
   }.freeze
 
   def test_error_code_integers_match_python
@@ -46,11 +58,11 @@ class TestErrors < Minitest::Test
     end
   end
 
-  def test_error_code_count_is_31
+  def test_error_code_count_is_43
     int_consts = RobocapCenc::SDK::ErrorCode.constants.select do |c|
       RobocapCenc::SDK::ErrorCode.const_get(c).is_a?(Integer)
     end
-    assert_equal 31, int_consts.length
+    assert_equal 43, int_consts.length
   end
 
   def test_name_for_returns_constant_name

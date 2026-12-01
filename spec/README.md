@@ -9,6 +9,10 @@ implementations.
 
 - `cenc-tags.md` — MP4 format tags, product-line detection, vault customer-id
   resolution, and optional session device binding.
+- `mcap-encryption.md` — encrypted MCAP recordings: format and the checks
+  every decryptor must make (Part A), this SDK's key handling and error codes
+  (Part B), conformance fixtures and checker, record layouts, byte-identical
+  output.
 - `cenc-format.md` — CENC-encrypted MP4 binary layout, RSA-OAEP parameters,
   AES-CTR scheme, and CEK wrapping rules. *(TODO — extract from current Python
   implementation.)*

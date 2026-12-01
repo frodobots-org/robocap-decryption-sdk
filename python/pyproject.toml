@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "robocap-decryption-sdk"
-version = "2.1.0"
-description = "Robocap CENC MP4 offline decrypt SDK"
+version = "2.2.0"
+description = "Robocap CENC MP4 and encrypted MCAP offline decrypt SDK"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

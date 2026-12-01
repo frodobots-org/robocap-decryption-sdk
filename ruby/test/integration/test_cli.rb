@@ -77,4 +77,40 @@ class TestCli < Minitest::Test
     _stdout, _stderr, code = run_cli('import-rsa', '--customer-id', 'X')
     assert_equal 2, code
   end
+
+  def test_decrypt_mcap_and_info
+    mcap_dir = TEST_VECTORS_DIR.join('mcap')
+    key_dir = FIXTURES.join('frodobot_123_v2')
+    _out, _err, code = run_cli(
+      'import-rsa', '--customer-id', 'frodobot_123',
+      '--public-key', key_dir.join('rsa_public_spki.pem'),
+      '--private-key', key_dir.join('rsa_private_pkcs8.pem'),
+      '--rsa-key-version', '1', '--sdk-root', @sdk_root
+    )
+    assert_equal 0, code
+
+    out_dir = @sdk_root.join('out')
+    stdout, stderr, code = run_cli(
+      'decrypt-mcap', '--mcap-path', mcap_dir.join('closed.mcap'),
+      '--private-key', key_dir.join('user_private.pem'),
+      '--output-dir', out_dir, '--sdk-root', @sdk_root
+    )
+    assert_equal 0, code, stderr
+    payload = JSON.parse(stdout)
+    assert_equal 'authenticated', payload['verification']
+    assert_equal true, payload['complete']
+    assert_equal mcap_dir.join('plain.mcap').binread, out_dir.join('closed.mcap').binread
+
+    _stdout, stderr, code = run_cli(
+      'decrypt-mcap', '--mcap-path', mcap_dir.join('tampered/schema_changed.mcap'),
+      '--private-key', key_dir.join('user_private.pem'),
+      '--output-dir', out_dir, '--sdk-root', @sdk_root
+    )
+    assert_equal 1, code
+    assert_equal 'ERR_MCAP_CHUNK_AUTH', JSON.parse(stderr)['error']
+
+    stdout, _stderr, code = run_cli('mcap-info', '--mcap-path', mcap_dir.join('closed.mcap'))
+    assert_equal 0, code
+    assert_equal 'frodobot_123', JSON.parse(stdout)['encryption']['robocap_id']
+  end
 end

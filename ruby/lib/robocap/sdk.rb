@@ -13,6 +13,8 @@ require_relative 'sdk/ownership'
 require_relative 'sdk/rsa_import'
 require_relative 'sdk/rsa_delete'
 require_relative 'sdk/decrypt_cenc'
+require_relative 'sdk/mcap_enc'
+require_relative 'sdk/decrypt_mcap'
 
 module RobocapCenc
   module SDK
@@ -36,6 +38,22 @@ module RobocapCenc
 
     def verify_customer_private_key(**kwargs)
       Ownership.verify(**kwargs)
+    end
+
+    def decrypt_mcap(**kwargs)
+      DecryptMcap.call(**kwargs)
+    end
+
+    def mcap_info(path)
+      McapEnc.info(path)
+    end
+
+    def load_mcap_key_record(path)
+      McapEnc.load_key_record(path)
+    end
+
+    def mcap_encrypted?(path)
+      McapEnc.encrypted?(path)
     end
   end
 end

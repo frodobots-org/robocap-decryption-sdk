@@ -1,0 +1,248 @@
+{
+  "description": "Intermediate values of the authentication of the fixtures, for debugging an implementation step by step (spec/mcap-encryption.md). The CEKs belong to these test files only and are wrapped with the public test key. Generated with the fixtures; do not edit by hand.",
+  "private_key": "keys/frodobot_123_v2/rsa_private_pkcs8.pem",
+  "files": {
+    "closed.mcap": {
+      "cek_hex": "0b4332469f765e74336bb96281237b6a",
+      "description_records": [
+        {
+          "record": "Header",
+          "offset": 8,
+          "length": 27,
+          "sha256": "9830c4d438f5581a021be97bcb20ef8f6888c8f4b2b92ad6cb434c55a71f16f2"
+        },
+        {
+          "record": "Metadata robocap.encryption",
+          "offset": 35,
+          "length": 490,
+          "sha256": "5777d6e36e541b3f66a73a0241d667356fa0563adb5464f4ff4763b10e50fb7f"
+        },
+        {
+          "record": "Schema",
+          "offset": 525,
+          "length": 86,
+          "sha256": "1b45cc436d07bce62ac513446751ee0b291ef83a9c4146040a501e1ecfe2b4b9"
+        },
+        {
+          "record": "Schema",
+          "offset": 611,
+          "length": 74,
+          "sha256": "51a5061972ecddd0eec4e38f1ed519d51f91574bff6e1394172539f64e798f5b"
+        },
+        {
+          "record": "Channel",
+          "offset": 685,
+          "length": 78,
+          "sha256": "4358fb8a0a1cb45bbe97cd2f1ff7055d65cb9fae1d9a3c9c1d194cfa5513b959"
+        },
+        {
+          "record": "Channel",
+          "offset": 763,
+          "length": 45,
+          "sha256": "37576ed57c6e66b240658f4c205ab1b8eef4351a9df00cecd1ddb958bcee11d4"
+        },
+        {
+          "record": "Channel",
+          "offset": 2173,
+          "length": 82,
+          "sha256": "512d2ab634590a088b94f7f1a856cd5f0a0251057767cd7e7ec669f92640b3f2"
+        },
+        {
+          "record": "Channel",
+          "offset": 3976,
+          "length": 47,
+          "sha256": "55f4ef7c16cf82db06b11bb8f9ec95b3e385e5da22d58dd587074bc29dee778c"
+        }
+      ],
+      "description_digest_final_hex": "4683c94aa0df85defa715d8f7dbb465a31129ec8764239b78b751ef55138bca4",
+      "chunks": [
+        {
+          "seq": 0,
+          "chunk_offset": 808,
+          "message_start_time": 1784519099000000000,
+          "message_end_time": 1784519099050000000,
+          "uncompressed_size": 480,
+          "message_index_count": 2,
+          "description_records": 6,
+          "description_digest_hex": "a037ebe4304e02dc095117e00d8f8df7a4a7ebfc4ec920702e136957871669d3",
+          "nonce_hex": "000000000000000000000000",
+          "aad_hex": "726f626f6361702d6d6361702d6368756e6b0000000000000000008ecb6eaae2c318807ec671aae2c318e00100000000000002000000a037ebe4304e02dc095117e00d8f8df7a4a7ebfc4ec920702e136957871669d3072600000000000000010020000000008ecb6eaae2c318000000000000000080519570aae2c3182c010000000000000746000000000000000200400000008024646faae2c318440000000000000000bbfc6faae2c318990000000000000000e82d71aae2c3186301000000000000807ec671aae2c318a501000000000000",
+          "tag_hex": "1d944b525ac02f3def7ece2d3e056497",
+          "envelope_crc32": 3803219008,
+          "plaintext_sha256": "336897dc75048b2a07c8a5211355c5bc88163220a96b35926d51869d341370bb"
+        },
+        {
+          "seq": 1,
+          "chunk_offset": 1510,
+          "message_start_time": 1784519099060000000,
+          "message_end_time": 1784519099110000000,
+          "uncompressed_size": 441,
+          "message_index_count": 2,
+          "description_records": 6,
+          "description_digest_hex": "a037ebe4304e02dc095117e00d8f8df7a4a7ebfc4ec920702e136957871669d3",
+          "nonce_hex": "000000000000000000000001",
+          "aad_hex": "726f626f6361702d6d6361702d6368756e6b000000000000000100155f72aae2c31880055a75aae2c318b90100000000000002000000a037ebe4304e02dc095117e00d8f8df7a4a7ebfc4ec920702e136957871669d307260000000000000001002000000000155f72aae2c318000000000000000080d82874aae2c318ee0000000000000007460000000000000002004000000080abf772aae2c3184f0000000000000000429073aae2c318ab00000000000000006fc174aae2c3182b0100000000000080055a75aae2c3186501000000000000",
+          "tag_hex": "b969093ba3a0ad455dc5ebb8b349510c",
+          "envelope_crc32": 11716190,
+          "plaintext_sha256": "11b93e70e948705cdc9a24d434662c2cad9807d2f02b7b686bf03a1fa78868cc"
+        },
+        {
+          "seq": 2,
+          "chunk_offset": 2255,
+          "message_start_time": 1784519099120000000,
+          "message_end_time": 1784519099170000000,
+          "uncompressed_size": 632,
+          "message_index_count": 3,
+          "description_records": 7,
+          "description_digest_hex": "e3563a30fe0f0054e84073326fa6cef5b3c749c1519932d04102d9646fbe6186",
+          "nonce_hex": "000000000000000000000002",
+          "aad_hex": "726f626f6361702d6d6361702d6368756e6b0000000000000002009cf275aae2c318808ced78aae2c318780200000000000003000000e3563a30fe0f0054e84073326fa6cef5b3c749c1519932d04102d9646fbe6186072600000000000000010020000000009cf275aae2c3180000000000000000805fbc77aae2c3183d0100000000000007360000000000000002003000000080328b76aae2c3188e0000000000000000c92377aae2c318e30000000000000000f65478aae2c3188a01000000000000071600000000000000030010000000808ced78aae2c3181502000000000000",
+          "tag_hex": "e762ae5e4fca02d58821e6f2ad1cd1b0",
+          "envelope_crc32": 2381686486,
+          "plaintext_sha256": "98158377f911d186fed2ece916d8085b308f6fa008556f9e512e324e08741b0c"
+        },
+        {
+          "seq": 3,
+          "chunk_offset": 3124,
+          "message_start_time": 1784519099180000000,
+          "message_end_time": 1784519099230000000,
+          "uncompressed_size": 615,
+          "message_index_count": 3,
+          "description_records": 7,
+          "description_digest_hex": "e3563a30fe0f0054e84073326fa6cef5b3c749c1519932d04102d9646fbe6186",
+          "nonce_hex": "000000000000000000000003",
+          "aad_hex": "726f626f6361702d6d6361702d6368756e6b000000000000000300238679aae2c3188013817caae2c318670200000000000003000000e3563a30fe0f0054e84073326fa6cef5b3c749c1519932d04102d9646fbe618607260000000000000001002000000000238679aae2c318000000000000000080e64f7baae2c318230100000000000007360000000000000002003000000080b91e7aaae2c31874000000000000000050b77aaae2c318cb00000000000000007de87baae2c318a1010000000000000716000000000000000300100000008013817caae2c3182002000000000000",
+          "tag_hex": "0882496e45d7091f0a58728b2d46b534",
+          "envelope_crc32": 494288309,
+          "plaintext_sha256": "c4e2fd29f100a04f1649f5676284b9b18a3eb89a7648728011ad905c66c8b30b"
+        }
+      ],
+      "tail": {
+        "nonce_hex": "000000010000000000000000",
+        "description_digest_hex": "4683c94aa0df85defa715d8f7dbb465a31129ec8764239b78b751ef55138bca4",
+        "chunk_count": 4,
+        "tags_sha256_hex": "8f26381bfafa7d177ef03541b50b68d0a3995915c4e98df1c6ea2163b3a43386",
+        "closing_records": 2,
+        "aad_hex": "726f626f6361702d6d6361702d7461696c4683c94aa0df85defa715d8f7dbb465a31129ec8764239b78b751ef55138bca404000000000000008f26381bfafa7d177ef03541b50b68d0a3995915c4e98df1c6ea2163b3a4338609d300000000000000008ecb6eaae2c318008ecb6eaae2c3180d0000006d657461646174612e6a736f6e100000006170706c69636174696f6e2f6a736f6e92000000000000007b22646576696365223a207b22726f626f6361705f6964223a202266726f646f626f745f313233222c2022736f6674776172655f76657273696f6e223a202274657374227d2c20227265636f7264696e675f6d65746164617461223a207b227461736b223a202266697874757265227d2c2022737570706c656d656e74616c223a207b22726f626f636170223a207b7d7d7d9e6288c30c6f0000000000000007000000726f626f636170600000000a000000726f626f6361705f69640c00000066726f646f626f745f313233070000007365676d656e7401000000311100000073657373696f6e5f73746172745f75746319000000323032362d31312d32375430373a31333a34342b30303a3030",
+        "tag_hex": "80b6d016b60ee8ed63f9a2c02ad82d66"
+      }
+    },
+    "repaired.mcap": {
+      "cek_hex": "ba65bf44b5c55599195714c9b759fae8",
+      "description_records": [
+        {
+          "record": "Header",
+          "offset": 8,
+          "length": 27,
+          "sha256": "9830c4d438f5581a021be97bcb20ef8f6888c8f4b2b92ad6cb434c55a71f16f2"
+        },
+        {
+          "record": "Metadata robocap.encryption",
+          "offset": 35,
+          "length": 490,
+          "sha256": "cc1a6fb4c5169e800342c13a668ca9961c995c5eb839c914cbefdfc9c678b745"
+        },
+        {
+          "record": "Schema",
+          "offset": 525,
+          "length": 86,
+          "sha256": "1b45cc436d07bce62ac513446751ee0b291ef83a9c4146040a501e1ecfe2b4b9"
+        },
+        {
+          "record": "Schema",
+          "offset": 611,
+          "length": 74,
+          "sha256": "51a5061972ecddd0eec4e38f1ed519d51f91574bff6e1394172539f64e798f5b"
+        },
+        {
+          "record": "Channel",
+          "offset": 685,
+          "length": 78,
+          "sha256": "4358fb8a0a1cb45bbe97cd2f1ff7055d65cb9fae1d9a3c9c1d194cfa5513b959"
+        },
+        {
+          "record": "Channel",
+          "offset": 763,
+          "length": 45,
+          "sha256": "37576ed57c6e66b240658f4c205ab1b8eef4351a9df00cecd1ddb958bcee11d4"
+        },
+        {
+          "record": "Channel",
+          "offset": 2173,
+          "length": 82,
+          "sha256": "512d2ab634590a088b94f7f1a856cd5f0a0251057767cd7e7ec669f92640b3f2"
+        },
+        {
+          "record": "Channel",
+          "offset": 3976,
+          "length": 47,
+          "sha256": "55f4ef7c16cf82db06b11bb8f9ec95b3e385e5da22d58dd587074bc29dee778c"
+        }
+      ],
+      "description_digest_final_hex": "314b961960e9c709970392cdae8f6adf0db1b5d2a7a1c6c5090073ac7140acf0",
+      "chunks": [
+        {
+          "seq": 0,
+          "chunk_offset": 808,
+          "message_start_time": 1784519099000000000,
+          "message_end_time": 1784519099050000000,
+          "uncompressed_size": 480,
+          "message_index_count": 2,
+          "description_records": 6,
+          "description_digest_hex": "9a70899f6163256dd567ba9288629b9243b030888f2e88ec1af5a1822331be2d",
+          "nonce_hex": "000000000000000000000000",
+          "aad_hex": "726f626f6361702d6d6361702d6368756e6b0000000000000000008ecb6eaae2c318807ec671aae2c318e001000000000000020000009a70899f6163256dd567ba9288629b9243b030888f2e88ec1af5a1822331be2d072600000000000000010020000000008ecb6eaae2c318000000000000000080519570aae2c3182c010000000000000746000000000000000200400000008024646faae2c318440000000000000000bbfc6faae2c318990000000000000000e82d71aae2c3186301000000000000807ec671aae2c318a501000000000000",
+          "tag_hex": "b76f86571ca42ac62956aa08f2d54123",
+          "envelope_crc32": 991742764,
+          "plaintext_sha256": "336897dc75048b2a07c8a5211355c5bc88163220a96b35926d51869d341370bb"
+        },
+        {
+          "seq": 1,
+          "chunk_offset": 1510,
+          "message_start_time": 1784519099060000000,
+          "message_end_time": 1784519099110000000,
+          "uncompressed_size": 441,
+          "message_index_count": 2,
+          "description_records": 6,
+          "description_digest_hex": "9a70899f6163256dd567ba9288629b9243b030888f2e88ec1af5a1822331be2d",
+          "nonce_hex": "000000000000000000000001",
+          "aad_hex": "726f626f6361702d6d6361702d6368756e6b000000000000000100155f72aae2c31880055a75aae2c318b901000000000000020000009a70899f6163256dd567ba9288629b9243b030888f2e88ec1af5a1822331be2d07260000000000000001002000000000155f72aae2c318000000000000000080d82874aae2c318ee0000000000000007460000000000000002004000000080abf772aae2c3184f0000000000000000429073aae2c318ab00000000000000006fc174aae2c3182b0100000000000080055a75aae2c3186501000000000000",
+          "tag_hex": "7cc24fd74882ebf110d5218ececa0991",
+          "envelope_crc32": 634171494,
+          "plaintext_sha256": "11b93e70e948705cdc9a24d434662c2cad9807d2f02b7b686bf03a1fa78868cc"
+        },
+        {
+          "seq": 2,
+          "chunk_offset": 2255,
+          "message_start_time": 1784519099120000000,
+          "message_end_time": 1784519099170000000,
+          "uncompressed_size": 632,
+          "message_index_count": 3,
+          "description_records": 7,
+          "description_digest_hex": "4e89182a57ece2fdb5bbc1391e2cac827c4145a5093e9b3784d5f6002830534a",
+          "nonce_hex": "000000000000000000000002",
+          "aad_hex": "726f626f6361702d6d6361702d6368756e6b0000000000000002009cf275aae2c318808ced78aae2c3187802000000000000030000004e89182a57ece2fdb5bbc1391e2cac827c4145a5093e9b3784d5f6002830534a072600000000000000010020000000009cf275aae2c3180000000000000000805fbc77aae2c3183d0100000000000007360000000000000002003000000080328b76aae2c3188e0000000000000000c92377aae2c318e30000000000000000f65478aae2c3188a01000000000000071600000000000000030010000000808ced78aae2c3181502000000000000",
+          "tag_hex": "b0193f89758b399fca279168e49a243c",
+          "envelope_crc32": 2769311939,
+          "plaintext_sha256": "98158377f911d186fed2ece916d8085b308f6fa008556f9e512e324e08741b0c"
+        },
+        {
+          "seq": 3,
+          "chunk_offset": 3124,
+          "message_start_time": 1784519099180000000,
+          "message_end_time": 1784519099230000000,
+          "uncompressed_size": 615,
+          "message_index_count": 3,
+          "description_records": 7,
+          "description_digest_hex": "4e89182a57ece2fdb5bbc1391e2cac827c4145a5093e9b3784d5f6002830534a",
+          "nonce_hex": "000000000000000000000003",
+          "aad_hex": "726f626f6361702d6d6361702d6368756e6b000000000000000300238679aae2c3188013817caae2c3186702000000000000030000004e89182a57ece2fdb5bbc1391e2cac827c4145a5093e9b3784d5f6002830534a07260000000000000001002000000000238679aae2c318000000000000000080e64f7baae2c318230100000000000007360000000000000002003000000080b91e7aaae2c31874000000000000000050b77aaae2c318cb00000000000000007de87baae2c318a1010000000000000716000000000000000300100000008013817caae2c3182002000000000000",
+          "tag_hex": "360d40c3e03c556c9a8f2cf3c4abf86d",
+          "envelope_crc32": 233148331,
+          "plaintext_sha256": "c4e2fd29f100a04f1649f5676284b9b18a3eb89a7648728011ad905c66c8b30b"
+        }
+      ],
+      "tail": null
+    }
+  }
+}

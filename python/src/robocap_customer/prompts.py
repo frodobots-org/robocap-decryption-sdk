@@ -6,13 +6,13 @@ from pathlib import Path
 from collections.abc import Callable
 
 from robocap_customer import console
-from robocap_customer.batch_decryptor import BatchResult, run_batch
+from robocap_customer.batch_decryptor import BatchResult, is_mcap_path, run_batch
 from robocap_customer.bootstrap import init_customer_logging
 from robocap_customer.config import CustomerConfig
 from robocap_customer.conflict_resolver import ConflictMode, ConflictResolver
 from robocap_customer.error_mapper import CustomerFacingError, MSG_USER_PRIVATE_REQUIRED
-from robocap_customer.preflight import preflight_cenc_metadata
-from robocap_customer.scanner import scan_cenc_mp4
+from robocap_customer.preflight import preflight_cenc_metadata, preflight_mcap
+from robocap_customer.scanner import scan_cenc_mp4, scan_encrypted_mcap, scan_unrepaired_mcap
 from robocap_customer.session_files import copy_plain_db_files, scan_plain_db_files
 from robocap_customer.vault_validator import (
     load_user_private_pem,
@@ -128,6 +128,7 @@ def run_decrypt_session(
     max_workers: int = 1,
     progress_fn: Callable[[int, int, str], None] | None = None,
     cancel_check: Callable[[], bool] | None = None,
+    bytes_fn: Callable[[int, int], None] | None = None,
 ) -> BatchResult:
     if session.user_private_key_path is None:
         raise CustomerFacingError(MSG_USER_PRIVATE_REQUIRED)
@@ -139,6 +140,7 @@ def run_decrypt_session(
         max_workers=max_workers,
         progress_fn=progress_fn,
         cancel_check=cancel_check,
+        bytes_fn=bytes_fn,
     )
 
 
@@ -150,17 +152,27 @@ def run_decrypt_session_with_private_pem(
     max_workers: int = 1,
     progress_fn: Callable[[int, int, str], None] | None = None,
     cancel_check: Callable[[], bool] | None = None,
+    bytes_fn: Callable[[int, int], None] | None = None,
 ) -> BatchResult:
     validate_vault_structure(session.vault_root)
     validate_output_writable(session.output_root)
 
-    console.info("Scanning for encrypted MP4 files…")
-    enc_paths = scan_cenc_mp4(session.input_root)
+    console.info("Scanning for encrypted MP4 and MCAP files…")
+    mp4_paths = scan_cenc_mp4(session.input_root)
+    mcap_paths = scan_encrypted_mcap(session.input_root)
+    enc_paths = mp4_paths + mcap_paths
     db_paths = scan_plain_db_files(session.input_root)
     console.info(
-        f"Found {len(enc_paths)} encrypted MP4 file(s) "
+        f"Found {len(mp4_paths)} encrypted MP4 file(s), "
+        f"{len(mcap_paths)} encrypted MCAP file(s) "
         f"and {len(db_paths)} plain .db file(s)."
     )
+    unrepaired = scan_unrepaired_mcap(session.input_root)
+    if unrepaired:
+        console.info(
+            f"Ignoring {len(unrepaired)} unfinished recording(s) (.mcap.part). "
+            "Let the device repair them, then copy them again."
+        )
 
     if not enc_paths:
         db_copied = 0
@@ -179,10 +191,18 @@ def run_decrypt_session_with_private_pem(
 
     console.info(f"Running preflight check on {len(enc_paths)} file(s)…")
     metadata_by_path = {}
-    for index, mp4_path in enumerate(enc_paths, start=1):
-        console.info(f"Preflight [{index}/{len(enc_paths)}]: {mp4_path.name}")
-        meta = load_cenc_metadata(mp4_path)
-        metadata_by_path[mp4_path] = meta
+    for index, enc_path in enumerate(enc_paths, start=1):
+        console.info(f"Preflight [{index}/{len(enc_paths)}]: {enc_path.name}")
+        if is_mcap_path(enc_path):
+            preflight_mcap(
+                enc_path,
+                session.vault_root,
+                private_pem,
+                session_device_id=session.session_device_id,
+            )
+            continue
+        meta = load_cenc_metadata(enc_path)
+        metadata_by_path[enc_path] = meta
         preflight_cenc_metadata(
             meta,
             session.vault_root,
@@ -202,6 +222,7 @@ def run_decrypt_session_with_private_pem(
         max_workers=max_workers,
         progress_fn=progress_fn,
         cancel_check=cancel_check,
+        bytes_fn=bytes_fn,
     )
 
     db_copied: int | None = None
@@ -226,6 +247,13 @@ def run_decrypt_session_with_private_pem(
         if o.status == "failed"
     ]
     console.print_failures(failures)
+    console.print_verification(
+        [
+            (o.mp4_path.name, o.message)
+            for o in batch_result.outcomes
+            if o.status == "ok" and o.message and is_mcap_path(o.mp4_path)
+        ]
+    )
     return batch_result
 
 
@@ -236,7 +264,7 @@ def _run_session(session: SessionInput, conflict_resolver: ConflictResolver) -> 
 
 def interactive_main() -> int:
     init_customer_logging()
-    console.info("Robocap CENC Video Decrypt")
+    console.info("Robocap CENC Video and MCAP Decrypt")
 
     while True:
         try:

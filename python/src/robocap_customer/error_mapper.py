@@ -44,6 +44,19 @@ MSG_DEVICE_BINDING_MISMATCH = (
     "For robocap videos use the MP4 deviceid tag; for robowrist videos use the host tag."
 )
 MSG_DB_COPY_FAILED = "Session files could not be copied to the output directory."
+MSG_MCAP_TAMPERED = (
+    "Recording failed verification: it was modified or parts of it are missing. "
+    "It was not decrypted."
+)
+MSG_MCAP_DAMAGED = "Recording is damaged and cannot be decrypted."
+MSG_MCAP_UNCLOSED = (
+    "Recording was not closed properly. Let the device repair it, then copy it again."
+)
+MSG_MCAP_UNSUPPORTED = "Recording uses an encryption format this tool does not support."
+MSG_MCAP_VERIFIED = "Verified: data, descriptions, metadata and completeness."
+MSG_MCAP_REPAIRED = (
+    "Decrypted a repaired recording: data verified; metadata and completeness could not be verified."
+)
 
 _OWNERSHIP_CODES = frozenset(
     {
@@ -68,6 +81,26 @@ _FFMPEG_CODES = frozenset(
     {
         ErrorCode.ERR_FFMPEG_NOT_FOUND,
         ErrorCode.ERR_FFPROBE_NOT_FOUND,
+    }
+)
+
+_MCAP_TAMPERED_CODES = frozenset(
+    {
+        ErrorCode.ERR_MCAP_CHUNK_AUTH,
+        ErrorCode.ERR_MCAP_CHUNK_SEQUENCE,
+        ErrorCode.ERR_MCAP_INDEX_MISMATCH,
+        ErrorCode.ERR_MCAP_TAIL_AUTH,
+        ErrorCode.ERR_MCAP_TAIL_MISSING,
+    }
+)
+
+_MCAP_DAMAGED_CODES = frozenset(
+    {
+        ErrorCode.ERR_MCAP_FORMAT,
+        ErrorCode.ERR_MCAP_NOT_ENCRYPTED,
+        ErrorCode.ERR_MCAP_KEY_RECORD_INVALID,
+        ErrorCode.ERR_MCAP_CHUNK_DAMAGED,
+        ErrorCode.ERR_MCAP_NO_CHUNK_DECRYPTED,
     }
 )
 
@@ -154,6 +187,14 @@ def to_message(exc: BaseException) -> str:
             return MSG_FFMPEG
         if exc.code in _CENC_KEY_CODES:
             return MSG_CENC
+        if exc.code in _MCAP_TAMPERED_CODES:
+            return MSG_MCAP_TAMPERED
+        if exc.code in _MCAP_DAMAGED_CODES:
+            return MSG_MCAP_DAMAGED
+        if exc.code == ErrorCode.ERR_MCAP_UNCLOSED:
+            return MSG_MCAP_UNCLOSED
+        if exc.code == ErrorCode.ERR_MCAP_SCHEME_UNSUPPORTED:
+            return MSG_MCAP_UNSUPPORTED
         if exc.code == ErrorCode.ERR_VAULT_IO:
             return MSG_OUTPUT_PERM
         return MSG_SKIP
